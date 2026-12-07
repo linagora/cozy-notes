@@ -7640,10 +7640,10 @@ cozy-app-publish@^0.27.2:
     request "^2.88.0"
     tar "^4.4.13"
 
-cozy-bar@^36.1.4:
-  version "36.2.0"
-  resolved "https://registry.yarnpkg.com/cozy-bar/-/cozy-bar-36.2.0.tgz#d9ce42b5387eda16cf5c4dccdd31ba30ef855ac0"
-  integrity sha512-VQOOxLQ77wfHY3JI5gkkbQiUKRPrZUbTByV7fUCl26eO6MFK1fAXlZ6l6tOxbRCt9jQVNPP1X0PmSf4G8C3GhA==
+cozy-bar@^38.2.0:
+  version "38.2.0"
+  resolved "https://registry.yarnpkg.com/cozy-bar/-/cozy-bar-38.2.0.tgz#f5261ea90994204fb21f2a6d8a6c2ba5c5714a23"
+  integrity sha512-oN7rD/Z8xpt8WIQzpeNocKn+8Fw2T5sDib0+MoInsDM7sQ7qheU5oTk8nhceuzOy6gYpZlDiZxZtUUrDEEVMnA==
   dependencies:
     classnames "^2.5.1"
     prop-types "15.7.2"
