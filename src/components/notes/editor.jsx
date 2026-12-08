@@ -155,6 +155,7 @@ export default function Editor(props) {
               isPublic={isPublic}
               hasBackButton={!isPublic || (isPublic && returnUrl)}
               file={file}
+              title={title}
             />
           }
         />

@@ -16,6 +16,28 @@ import { HeaderNotePath } from './HeaderNotePath'
 import styles from './header_menu.styl'
 import { WithBreakpoints } from './notes/List/WithBreakpoints'
 
+// Same rule as the stack to name the file after the title (titleToFilename)
+const FORBIDDEN_FILENAME_CHARS = /[/:<>"'?*|\\]/g
+const DEFAULT_FILENAME_DATE =
+  / \d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2}(Z|[+-]\d{2}-\d{2})$/
+
+/**
+ * The file of a note is renamed some minutes after its title, so the title is
+ * shown meanwhile. A file renamed by hand keeps its own name.
+ *
+ * @param {import('cozy-client/types').IOCozyFile} file - The file of the note
+ * @param {string} [title] - The current title of the note
+ * @returns {string} The name to display
+ */
+export const getDisplayedName = (file, title) => {
+  const { filename } = models.file.splitFilename(file)
+  const savedTitle = file.metadata?.title
+  const isNamedAfterTitle = savedTitle
+    ? savedTitle.replace(FORBIDDEN_FILENAME_CHARS, '-') === filename
+    : DEFAULT_FILENAME_DATE.test(filename)
+  return title && isNamedAfterTitle ? title : filename
+}
+
 /**
  * HeaderMenu component.
  *
@@ -26,6 +48,7 @@ import { WithBreakpoints } from './notes/List/WithBreakpoints'
  * @param {boolean} props.isPublic - Indicates if the component is public.
  * @param {boolean} props.hasBackButton - Indicates if the component has a back button.
  * @param {import('cozy-client/types').IOCozyFile} props.file - The file associated with the editor.
+ * @param {string} [props.title] - The current title of the note.
  * @param {ReactNode} props.bannerComponent - The banner component.
  */
 const HeaderMenu = ({
@@ -35,10 +58,11 @@ const HeaderMenu = ({
   isPublic,
   hasBackButton,
   file,
+  title,
   bannerComponent
 }) => {
   const { fetchHomeIcon, fetchNoteIcon } = useFetchIcons()
-  const { filename } = models.file.splitFilename(file.attributes)
+  const displayedName = getDisplayedName(file, title)
 
   return (
     <header className={styles['header']}>
@@ -85,7 +109,7 @@ const HeaderMenu = ({
 
           <div>
             <Typography>
-              <strong>{filename}</strong>
+              <strong>{displayedName}</strong>
             </Typography>
 
             {!isPublic && <HeaderNotePath file={file} />}
@@ -105,6 +129,7 @@ HeaderMenu.propTypes = {
   rightComponent: PropTypes.node,
   isPublic: PropTypes.bool,
   file: PropTypes.object.isRequired,
+  title: PropTypes.string,
   bannerComponent: PropTypes.node
 }
 
