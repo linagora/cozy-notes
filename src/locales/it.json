@@ -30,6 +30,7 @@
       "updated_at": "Aggiornato il",
       "location": "Posizione",
       "sharings": "Condivisioni",
+      "shared_location": "Condivisioni",
       "at": "%{date} alle %{time}"
     },
     "Empty": {

@@ -3,7 +3,11 @@ import { DocumentTypes } from 'constants/strings'
 
 import { Icon, FileTypeNote } from '@linagora/twake-icons'
 import styles from 'components/notes/List/list.styl'
-import { generateReturnUrlToNotesIndex, getDriveLink } from 'lib/utils'
+import {
+  generateReturnUrlToNotesIndex,
+  getDriveLink,
+  getDriveSharingsLink
+} from 'lib/utils'
 import React, { useState, useCallback, useMemo } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { translate } from 'twake-i18n'
@@ -80,10 +84,19 @@ const NoteRow = ({ note, f, t, client }) => {
     t
   })
 
+  // A note shared as a drive stays on the Cozy of its owner: it has no path
+  // here and only its owner can share or delete it
+  const isSharedWithMe = !!note.driveId
   const drivePath = useMemo(
-    () => getDriveLink(client, note.dir_id),
-    [client, note]
+    () =>
+      isSharedWithMe
+        ? getDriveSharingsLink(client)
+        : getDriveLink(client, note.dir_id),
+    [client, note, isSharedWithMe]
   )
+  const path = isSharedWithMe
+    ? `/${t('Notes.List.shared_location')}/${note.name}`
+    : note.path
 
   const menuTriggerRef = React.useRef()
 
@@ -128,7 +141,7 @@ const NoteRow = ({ note, f, t, client }) => {
               <Typography display="inline" noWrap>
                 {filename}
               </Typography>
-              <NotePath drivePath={drivePath} path={note.path} noLink />
+              <NotePath drivePath={drivePath} path={path} noLink />
             </div>
           ) : (
             <div className="u-flex-grow-1">
@@ -152,36 +165,40 @@ const NoteRow = ({ note, f, t, client }) => {
             className={`${styles.tableCell} u-flex-shrink-0`}
             onClick={e => e.stopPropagation()}
           >
-            <NotePath drivePath={drivePath} path={note.path} />
+            <NotePath drivePath={drivePath} path={path} />
           </TableCell>
 
           <TableCell className={styles.tableCell}>
-            <Link
-              onClick={e => e.stopPropagation()}
-              to={AppRoutes.ShareFromList}
-              state={{
-                backgroundLocation: location,
-                shareModalProps: {
-                  document: { ...note, name: note.attributes.name },
-                  documentType: DocumentTypes.Notes,
-                  sharingDesc: note.attributes.name
-                }
-              }}
-            >
-              <SharedRecipients docId={note._id} size={24} />
-            </Link>
+            {!isSharedWithMe && (
+              <Link
+                onClick={e => e.stopPropagation()}
+                to={AppRoutes.ShareFromList}
+                state={{
+                  backgroundLocation: location,
+                  shareModalProps: {
+                    document: { ...note, name: note.attributes.name },
+                    documentType: DocumentTypes.Notes,
+                    sharingDesc: note.attributes.name
+                  }
+                }}
+              >
+                <SharedRecipients docId={note._id} size={24} />
+              </Link>
+            )}
           </TableCell>
         </WithBreakpoints>
 
         <TableCell
           className={styles.tableCell}
-          onClick={isMobile ? openMenu : undefined}
+          onClick={isMobile && !isSharedWithMe ? openMenu : undefined}
         >
-          <span ref={menuTriggerRef}>
-            <IconButton onClick={!isMobile ? openMenu : undefined}>
-              <Icon icon="dots" />
-            </IconButton>
-          </span>
+          {!isSharedWithMe && (
+            <span ref={menuTriggerRef}>
+              <IconButton onClick={!isMobile ? openMenu : undefined}>
+                <Icon icon="dots" />
+              </IconButton>
+            </span>
+          )}
         </TableCell>
       </TableRow>
       {isMenuOpen && (
