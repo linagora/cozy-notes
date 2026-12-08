@@ -33,7 +33,7 @@ export function getReturnUrl() {
  * @return {string} URL to use as returnUrl if you don't want the current location
  */
 export async function generateReturnUrlToNotesIndex(client, doc, returnUrl) {
-  const rawUrl = models.note.fetchURL(client, doc)
+  const rawUrl = models.note.fetchURL(client, doc, { driveId: doc.driveId })
   const back = window.location.toString()
   const dest = new URL(await rawUrl)
   dest.searchParams.set(returnUrlKey, returnUrl || back)
@@ -122,22 +122,23 @@ export function getFolderLink(id) {
   return `/folder/${id}`
 }
 
-export function getDriveLink(client, id = null) {
+const makeDriveLink = (client, hash) => {
   const cozyURL = new URL(client.getStackClient().uri)
   const { subdomain } = client.getInstanceOptions()
-  const driveSlug = 'drive'
-  const pathForDrive = id !== null ? getFolderLink(id) : ''
 
-  const webUrl = generateWebLink({
+  return generateWebLink({
     cozyUrl: cozyURL.origin,
-    slug: driveSlug,
+    slug: 'drive',
     pathname: '/',
     subDomainType: subdomain,
-    hash: pathForDrive
+    hash
   })
-
-  return webUrl
 }
+
+export const getDriveLink = (client, id = null) =>
+  makeDriveLink(client, id !== null ? getFolderLink(id) : '')
+
+export const getDriveSharingsLink = client => makeDriveLink(client, '/sharings')
 
 export function getParentFolderLink(client, file) {
   return getDriveLink(client, models.file.getParentFolderId(file))

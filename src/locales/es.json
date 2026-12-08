@@ -30,6 +30,7 @@
       "updated_at": "Actualizado el",
       "location": "Ubicación",
       "sharings": "Uso compartido",
+      "shared_location": "Compartidos",
       "at": "%{date} a las %{time}"
     },
     "Empty": {

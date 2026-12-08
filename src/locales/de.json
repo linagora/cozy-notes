@@ -30,6 +30,7 @@
       "updated_at": "Aktualisiert am",
       "location": "Speicherort",
       "sharings": "Freigaben",
+      "shared_location": "Freigaben",
       "at": "%{date} um %{time}"
     },
     "Empty": {

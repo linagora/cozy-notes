@@ -30,6 +30,7 @@
       "updated_at": "Обновлено",
       "location": "Расположение",
       "sharings": "Доступы",
+      "shared_location": "Общие",
       "at": "%{date} в %{time}"
     },
     "Empty": {

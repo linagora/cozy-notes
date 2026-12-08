@@ -30,6 +30,7 @@
       "updated_at": "Cập nhật lúc",
       "location": "Vị trí",
       "sharings": "Chia sẻ",
+      "shared_location": "Chia sẻ",
       "at": "%{date} lúc %{time}"
     },
     "Empty": {

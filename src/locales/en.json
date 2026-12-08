@@ -30,6 +30,7 @@
       "updated_at": "Updated at",
       "location": "Location",
       "sharings": "Sharings",
+      "shared_location": "Sharings",
       "at": "%{date} at %{time}"
     },
     "Empty": {
