@@ -85,6 +85,22 @@ $ cd cozy-notes
 $ yarn test
 ```
 
+### Browser tests
+
+With Docker Compose running, use the project's Node version and run:
+
+```sh
+yarn install --frozen-lockfile
+yarn build
+yarn playwright install chromium
+yarn e2e
+```
+
+The suite serves the local Notes build to two browser sessions, captures the
+invitation in Mailpit, and checks that shared edits survive reopening. It
+uses loopback ports 18084 and 18025 and removes its test data on exit.
+GitHub Actions runs it nightly, on manual dispatch, and on PRs labeled `e2e`.
+
 :pushpin: Don't forget to update / create new tests when you contribute to code to keep the app the consistent.
 
 

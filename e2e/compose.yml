@@ -1,0 +1,50 @@
+services:
+  couchdb:
+    image: couchdb:3
+    environment:
+      COUCHDB_USER: admin
+      COUCHDB_PASSWORD: password
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:5984/_up"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+
+  mailpit:
+    image: axllent/mailpit:v1.27.8
+    ports:
+      - "127.0.0.1:18025:8025"
+
+  stack:
+    image: cozy/cozy-stack:latest
+    depends_on:
+      couchdb:
+        condition: service_healthy
+      mailpit:
+        condition: service_started
+    command: ["cozy-stack", "serve", "--dev"]
+    environment:
+      COZY_ADMIN_PASSPHRASE: cozy
+      COZY_HOST: 0.0.0.0
+      COZY_PORT: 18084
+      COZY_SUBDOMAINS: nested
+      COUCHDB_USER: admin
+      COUCHDB_PASSWORD: password
+      COZY_COUCHDB_URL: http://admin:password@couchdb:5984/
+      COZY_MAIL_HOST: mailpit
+      COZY_MAIL_PORT: 1025
+      COZY_MAIL_DISABLE_TLS: "true"
+    ports:
+      - "127.0.0.1:18084:18084"
+    # The stack contacts the recipient's instance during invitation acceptance.
+    extra_hosts:
+      - "alice.localhost:127.0.0.1"
+      - "bob.localhost:127.0.0.1"
+      - "charlie.localhost:127.0.0.1"
+    volumes:
+      - ../build:/app/notes:ro
+    healthcheck:
+      test: ["CMD", "cozy-stack", "status"]
+      interval: 2s
+      timeout: 3s
+      retries: 40
