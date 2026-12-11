@@ -1,0 +1,56 @@
+name: E2E Tests
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, labeled]
+  workflow_dispatch:
+  schedule:
+    - cron: '0 3 * * *'
+
+permissions:
+  contents: read
+
+jobs:
+  notes:
+    name: Notes E2E
+    if: >-
+      github.event_name != 'pull_request' ||
+      (contains(github.event.pull_request.labels.*.name, 'e2e') &&
+      (github.event.action != 'labeled' || github.event.label.name == 'e2e'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    concurrency:
+      group: e2e-notes-${{ github.event.pull_request.number || github.run_id }}
+      cancel-in-progress: true
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Use Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: yarn
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile
+      - name: Build Notes app
+        run: yarn build
+      - name: Install Playwright browsers and system dependencies
+        run: yarn playwright install --with-deps chromium
+      - name: Run E2E tests
+        run: yarn e2e
+      - name: Upload test report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report-notes
+          path: playwright-report/
+          retention-days: 7
+          if-no-files-found: ignore
+      - name: Upload test traces
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-traces-notes
+          path: test-results/
+          retention-days: 7
+          if-no-files-found: ignore

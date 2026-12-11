@@ -87,6 +87,12 @@ $ yarn test
 
 :pushpin: Don't forget to update / create new tests when you contribute to code to keep the app the consistent.
 
+### Browser tests
+
+With Docker running, use `yarn e2e:setup` to install Chromium and `yarn e2e`
+to test email sharing and collaborative editing against the local Notes build.
+See the [E2E guide](docs/e2e.md) for individual specs, debugging, and CI.
+
 
 ## Models
 

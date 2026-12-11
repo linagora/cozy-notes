@@ -1,0 +1,11 @@
+notes.localhost:53 {
+    template IN A {
+        answer "{{ .Name }} 60 IN A 127.0.0.1"
+    }
+    template IN AAAA {
+        rcode NOERROR
+    }
+}
+.:53 {
+    forward . 1.1.1.1 8.8.8.8
+}
