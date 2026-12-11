@@ -13,10 +13,21 @@ services:
   mailpit:
     image: axllent/mailpit:v1.27.8
     ports:
-      - "127.0.0.1:18025:8025"
+      - "127.0.0.1:${COZY_E2E_MAILPIT_PORT:-0}:8025"
+
+  # Resolve the per-worker instance names back to the stack during acceptance.
+  coredns:
+    image: coredns/coredns:1.15.0@sha256:0a9d8c8ddf34347eb59aad9a8784f0710de88d6d112726d11d271f9bc6daca26
+    dns: [127.0.0.1]
+    command: ["-conf", "/etc/coredns/Corefile"]
+    volumes:
+      - ./e2e/Corefile:/etc/coredns/Corefile:ro
+    ports:
+      - "127.0.0.1:${COZY_E2E_STACK_PORT:-18084}:${COZY_E2E_STACK_PORT:-18084}"
 
   stack:
-    image: cozy/cozy-stack:latest
+    image: ${COZY_E2E_STACK_IMAGE:-cozy/cozy-stack:latest}
+    network_mode: service:coredns
     depends_on:
       couchdb:
         condition: service_healthy
@@ -26,7 +37,7 @@ services:
     environment:
       COZY_ADMIN_PASSPHRASE: cozy
       COZY_HOST: 0.0.0.0
-      COZY_PORT: 18084
+      COZY_PORT: ${COZY_E2E_STACK_PORT:-18084}
       COZY_SUBDOMAINS: nested
       COUCHDB_USER: admin
       COUCHDB_PASSWORD: password
@@ -34,15 +45,8 @@ services:
       COZY_MAIL_HOST: mailpit
       COZY_MAIL_PORT: 1025
       COZY_MAIL_DISABLE_TLS: "true"
-    ports:
-      - "127.0.0.1:18084:18084"
-    # The stack contacts the recipient's instance during invitation acceptance.
-    extra_hosts:
-      - "alice.localhost:127.0.0.1"
-      - "bob.localhost:127.0.0.1"
-      - "charlie.localhost:127.0.0.1"
     volumes:
-      - ../build:/app/notes:ro
+      - ./build:/app/notes:ro
     healthcheck:
       test: ["CMD", "cozy-stack", "status"]
       interval: 2s
