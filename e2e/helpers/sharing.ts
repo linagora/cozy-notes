@@ -5,12 +5,19 @@ import { InvitationPage } from '../pages/InvitationPage'
 import type { NotesPage } from '../pages/NotesPage'
 import type { User } from './config'
 
-const readInvitation = async (
-  request: APIRequestContext,
-  owner: User,
-  recipient: User,
+interface ReadInvitationParams {
+  request: APIRequestContext
+  owner: User
+  recipient: User
   name: string
-): Promise<URL> => {
+}
+
+const readInvitation = async ({
+  request,
+  owner,
+  recipient,
+  name,
+}: ReadInvitationParams): Promise<URL> => {
   const mailbox = `${process.env.E2E_MAILPIT_URL}/api/v1`
   const params = { query: `to:${recipient.email} "${name}"` }
   let messageId = ''
@@ -36,18 +43,31 @@ const readInvitation = async (
   return invitation
 }
 
-export const shareNoteByEmail = async (
-  request: APIRequestContext,
-  owner: NotesPage,
-  recipient: NotesPage,
-  name: string,
+interface ShareNoteByEmailParams {
+  request: APIRequestContext
+  owner: NotesPage
+  recipient: NotesPage
+  name: string
   text: string
-): Promise<void> => {
-  await createNote(request, owner.user, name, text)
+}
+
+export const shareNoteByEmail = async ({
+  request,
+  owner,
+  recipient,
+  name,
+  text,
+}: ShareNoteByEmailParams): Promise<void> => {
+  await createNote({ request, owner: owner.user, title: name, text })
   await owner.goToList()
   await owner.row(name).click()
   const modal = await owner.share()
   await modal.inviteEditor(recipient.user.email)
-  const link = await readInvitation(request, owner.user, recipient.user, name)
+  const link = await readInvitation({
+    request,
+    owner: owner.user,
+    recipient: recipient.user,
+    name,
+  })
   await new InvitationPage(recipient.page).accept(link, recipient.user)
 }
