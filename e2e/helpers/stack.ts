@@ -3,7 +3,7 @@ import type { APIRequestContext } from '@playwright/test'
 import { schemaOrdered } from '../../src/lib/collab/schema'
 import { stackExec, type User } from './config'
 
-export function provision(user: User, label: string): void {
+export const provision = (user: User, label: string): void => {
   stackExec(
     'instances',
     'add',
@@ -37,12 +37,12 @@ export function provision(user: User, label: string): void {
   )
 }
 
-export async function createNote(
+export const createNote = async (
   request: APIRequestContext,
   owner: User,
   title: string,
   text: string
-): Promise<void> {
+): Promise<void> => {
   const token = stackExec(
     'instances',
     'token-cli',
