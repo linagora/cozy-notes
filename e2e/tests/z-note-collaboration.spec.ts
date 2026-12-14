@@ -8,7 +8,13 @@ test('Alice and Charlie see each other’s renames and concurrent edits after re
 }) => {
   const name = `Collaborative note ${stamp()}`
   const original = 'The owner wrote the first line.'
-  await shareNoteByEmail(request, aliceNotes, charlieNotes, name, original)
+  await shareNoteByEmail({
+    request,
+    owner: aliceNotes,
+    recipient: charlieNotes,
+    name,
+    text: original,
+  })
   await charlieNotes.openSharedNote(name)
   const participants = [aliceNotes, charlieNotes]
   const finalTitle = `${name} by Charlie`

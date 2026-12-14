@@ -8,7 +8,13 @@ test('Bob accepts the emailed invitation and opens the note from his Notes list'
 }) => {
   const name = `Shared note ${stamp()}`
   const text = 'The owner wrote the first line.'
-  await shareNoteByEmail(request, aliceNotes, bobNotes, name, text)
+  await shareNoteByEmail({
+    request,
+    owner: aliceNotes,
+    recipient: bobNotes,
+    name,
+    text,
+  })
 
   await bobNotes.openSharedNote(name)
   await bobNotes.expectTitle(name)

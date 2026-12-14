@@ -37,12 +37,19 @@ export const provision = (user: User, label: string): void => {
   )
 }
 
-export const createNote = async (
-  request: APIRequestContext,
-  owner: User,
-  title: string,
+interface CreateNoteParams {
+  request: APIRequestContext
+  owner: User
+  title: string
   text: string
-): Promise<void> => {
+}
+
+export const createNote = async ({
+  request,
+  owner,
+  title,
+  text,
+}: CreateNoteParams): Promise<void> => {
   const token = stackExec(
     'instances',
     'token-cli',
