@@ -21,7 +21,21 @@ export class ShareModalPage {
       dialog.getByText(t('cozy-sharing:Share.type.two-way'), { exact: true })
     ).toBeVisible()
     await dialog
-      .getByRole('button', { name: t('cozy-sharing:FederatedFolder.share') })
+      .getByRole('button', {
+        name: t('cozy-sharing:MemberAutocomplete.send'),
+        exact: true,
+      })
       .click()
+    // The modal stays open after sending: wait for the pending member, then close it.
+    await expect(
+      dialog
+        .getByRole('listitem')
+        .filter({ hasText: email })
+        .getByText(t('cozy-sharing:Share.status.pending'), { exact: true })
+    ).toBeVisible()
+    await dialog
+      .getByRole('button', { name: t('cozy-ui:closeButton'), exact: true })
+      .click()
+    await expect(dialog).toBeHidden()
   }
 }
