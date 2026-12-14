@@ -1,4 +1,5 @@
 import type { Page } from '@playwright/test'
+
 import type { User } from '../helpers/config'
 
 export class InvitationPage {

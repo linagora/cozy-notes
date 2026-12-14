@@ -1,6 +1,8 @@
 import get from 'lodash/get'
-import notes from '../../src/locales/en.json'
+
 import sharing from 'cozy-sharing/locales/en.json'
+
+import notes from '../../src/locales/en.json'
 
 /** Use the English dictionaries loaded by the app and its sharing dialog. */
 export const t = (key: string): string => {
