@@ -1,4 +1,5 @@
 import { expect, type Page } from '@playwright/test'
+
 import { t } from '../helpers/i18n'
 
 export class ShareModalPage {

@@ -1,5 +1,6 @@
 import { expect, type Locator, type Page } from '@playwright/test'
 import escapeRegExp from 'lodash/escapeRegExp'
+
 import type { User } from '../helpers/config'
 import { t } from '../helpers/i18n'
 import { ShareModalPage } from './ShareModalPage'
