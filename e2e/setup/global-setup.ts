@@ -7,7 +7,7 @@ import { join } from 'node:path'
 
 import { compose, ROOT } from '../helpers/config'
 
-async function freePort(): Promise<number> {
+const freePort = async (): Promise<number> => {
   const server = createServer()
   return new Promise((resolve, reject) => {
     server.once('error', reject)
@@ -18,7 +18,7 @@ async function freePort(): Promise<number> {
   })
 }
 
-export default async function globalSetup(): Promise<void> {
+const globalSetup = async (): Promise<void> => {
   if (!existsSync(join(ROOT, 'build/manifest.webapp'))) {
     execFileSync('yarn', ['build'], { cwd: ROOT, stdio: 'inherit' })
   }
@@ -44,3 +44,5 @@ export default async function globalSetup(): Promise<void> {
     throw error
   }
 }
+
+export default globalSetup

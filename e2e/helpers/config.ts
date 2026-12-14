@@ -6,17 +6,15 @@ export const ROOT = resolve(__dirname, '../..')
 const worktree = createHash('sha256').update(ROOT).digest('hex').slice(0, 10)
 const projectName = process.env.E2E_PROJECT_NAME || `notes-e2e-${worktree}`
 
-export function compose(...args: string[]): string {
-  return execFileSync(
+export const compose = (...args: string[]): string =>
+  execFileSync(
     'docker',
     ['compose', '-p', projectName, '-f', 'docker-compose.e2e.yml', ...args],
     { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] }
   ).trim()
-}
 
-export function stackExec(...args: string[]): string {
-  return compose('exec', '-T', 'stack', 'cozy-stack', ...args)
-}
+export const stackExec = (...args: string[]): string =>
+  compose('exec', '-T', 'stack', 'cozy-stack', ...args)
 
 export interface User {
   instance: string
@@ -25,7 +23,7 @@ export interface User {
   passphrase: string
 }
 
-function user(label: string): User {
+const user = (label: string): User => {
   const slug = `${label}-${process.env.E2E_RUN_ID}-${
     process.env.TEST_WORKER_INDEX || 0
   }`

@@ -21,8 +21,9 @@ interface Fixtures {
 
 // Each worker (including a retry) gets fresh instances and unknown contacts.
 const provisioned = new Set<UserLabel>()
-function userPageFixture(label: UserLabel) {
-  return async (
+const userPageFixture =
+  (label: UserLabel) =>
+  async (
     {
       browser,
       contextOptions,
@@ -59,7 +60,6 @@ function userPageFixture(label: UserLabel) {
       await context.close()
     }
   }
-}
 
 export const test = base.extend<Fixtures>({
   alicePage: userPageFixture('alice'),

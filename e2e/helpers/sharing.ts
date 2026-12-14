@@ -5,12 +5,12 @@ import { InvitationPage } from '../pages/InvitationPage'
 import type { NotesPage } from '../pages/NotesPage'
 import type { User } from './config'
 
-async function readInvitation(
+const readInvitation = async (
   request: APIRequestContext,
   owner: User,
   recipient: User,
   name: string
-): Promise<URL> {
+): Promise<URL> => {
   const mailbox = `${process.env.E2E_MAILPIT_URL}/api/v1`
   const params = { query: `to:${recipient.email} "${name}"` }
   let messageId = ''
@@ -36,13 +36,13 @@ async function readInvitation(
   return invitation
 }
 
-export async function shareNoteByEmail(
+export const shareNoteByEmail = async (
   request: APIRequestContext,
   owner: NotesPage,
   recipient: NotesPage,
   name: string,
   text: string
-): Promise<void> {
+): Promise<void> => {
   await createNote(request, owner.user, name, text)
   await owner.goToList()
   await owner.row(name).click()
