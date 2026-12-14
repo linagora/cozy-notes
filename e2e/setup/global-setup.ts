@@ -29,7 +29,7 @@ export default async function globalSetup(): Promise<void> {
   const existingPort = compose(
     'ps',
     '--format',
-    '{{(index .Publishers 0).PublishedPort}}',
+    '{{range .Publishers}}{{if .PublishedPort}}{{.PublishedPort}}{{end}}{{end}}',
     'coredns'
   )
   process.env.COZY_E2E_STACK_PORT = String(
