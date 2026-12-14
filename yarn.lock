@@ -7655,23 +7655,23 @@ cozy-bar@^38.2.0:
     classnames "^2.5.1"
     prop-types "15.7.2"
 
-cozy-client@^60.40.0:
-  version "60.40.0"
-  resolved "https://registry.yarnpkg.com/cozy-client/-/cozy-client-60.40.0.tgz#f98d07c6b44ef64d35297542d7141f4b0bd10662"
-  integrity sha512-+d1ZYM7IyD1LE+lYrHtafzI5CUz1NBr4GqBvlmYRxrM0VKc0C7NuREO36yRgnrdqY5pEGGs1Lw72Jt8Q/XHTag==
+cozy-client@^62.5.0:
+  version "62.5.0"
+  resolved "https://registry.yarnpkg.com/cozy-client/-/cozy-client-62.5.0.tgz#b63e36030def736185128cbb5af1153e8c42e0b4"
+  integrity sha512-xaVfd2RTaXM1qufz2ELa5p4UL/fDKejchKI5sBn3LPCtam8+PMhSc49tnWEoIuSikN3Kg+07rhXlayIeLwA2ZQ==
   dependencies:
     "@cozy/minilog" "1.0.0"
     "@fastify/deepmerge" "^2.0.2"
     "@types/jest" "^26.0.20"
     "@types/lodash" "^4.14.170"
     btoa "^1.2.1"
-    cozy-stack-client "^60.37.0"
+    cozy-stack-client "^62.5.0"
     date-fns "^2.30.0"
     fast-deep-equal "^3.1.3"
     json-stable-stringify "^1.0.1"
-    lodash "^4.17.13"
+    lodash "^4.18.1"
     microee "^0.0.6"
-    node-fetch "^2.6.1"
+    node-fetch "^2.6.7"
     node-polyglot "2.4.2"
     open "7.4.2"
     prop-types "^15.6.2"
@@ -7899,14 +7899,14 @@ cozy-minilog@^3.10.1:
   dependencies:
     microee "0.0.6"
 
-cozy-pouch-link@^60.40.0:
-  version "60.40.0"
-  resolved "https://registry.yarnpkg.com/cozy-pouch-link/-/cozy-pouch-link-60.40.0.tgz#81a3dea92e7356799b7c03114e1866f199ba1223"
-  integrity sha512-RibHebyLtqJnhFuVC4MkT5Q2KGCQ13scXbOKwcscN447VGaO6RSyVygZRiVRFBNHhLAAxbW8tpuCOym7uAFj0A==
+cozy-pouch-link@^62.5.0:
+  version "62.5.0"
+  resolved "https://registry.yarnpkg.com/cozy-pouch-link/-/cozy-pouch-link-62.5.0.tgz#be8320e10272b9e2cda98c39be26815dd3e2b341"
+  integrity sha512-opZXYkh0M1206uLyqubQ5EvyYU2NCN+cSt0QUhX9PmwW9vOL9thsKE2eiGqqp6ZSLhRVR/Jp6tWfWwpOp0jzUg==
   dependencies:
-    cozy-client "^60.40.0"
-    pouchdb-browser "^7.2.2"
-    pouchdb-find "^7.2.2"
+    cozy-client "^62.5.0"
+    pouchdb-browser "^7.3.1"
+    pouchdb-find "^7.3.1"
 
 cozy-realtime@^5.9.3:
   version "5.9.3"
@@ -7982,37 +7982,38 @@ cozy-scripts@^8.4.0:
     webpack-dev-server "3.10.3"
     webpack-merge "4.2.2"
 
-cozy-sharing@39.0.1:
-  version "39.0.1"
-  resolved "https://registry.yarnpkg.com/cozy-sharing/-/cozy-sharing-39.0.1.tgz#ff0529a74ee42389d2913f49bbb6a767757aad35"
-  integrity sha512-iuyYsm+CMipaurGOA4WRv/L9TCsWOJ4FrSuvVdJKF7z3iFl6DMnYUC7QSPibaMGum5xZzHOMqoZcFZ/TjUOOBw==
+cozy-sharing@47.0.5:
+  version "47.0.5"
+  resolved "https://registry.yarnpkg.com/cozy-sharing/-/cozy-sharing-47.0.5.tgz#6d2d90b062d9fc89e539bad0368b163e92421dc1"
+  integrity sha512-NfllnTDV4Vs9b3ZXTqXi9LuKicUsMiZhih1WKwnz9+dNWL+kSiuDCAje18t0qDa+v2XwZ4xwg7qLcN9ldSG/Bw==
   dependencies:
     "@cozy/minilog" "^1.0.0"
     classnames "^2.5.1"
     date-fns "2.30.0"
     lodash "^4.17.21"
-    react-autosuggest "^10.1.0"
     react-tooltip "^3.11.1"
+    rooks "7.14.1"
     snarkdown "^2.0.0"
 
-cozy-stack-client@^60.37.0:
-  version "60.37.0"
-  resolved "https://registry.yarnpkg.com/cozy-stack-client/-/cozy-stack-client-60.37.0.tgz#686f47be147c669b39c7587c02cd99168df3d56f"
-  integrity sha512-9vsJDpn/bVS6a7rDU58eyDxJfu5mdVRQ2mDeoUdNdoxrm1fwR6uUZB+seMRqD3VlQaDswfuIZY/06ab/2emTzA==
+cozy-stack-client@^62.5.0:
+  version "62.5.0"
+  resolved "https://registry.yarnpkg.com/cozy-stack-client/-/cozy-stack-client-62.5.0.tgz#1dd9c488c228bc151bac257bbabc44534fda9710"
+  integrity sha512-8phhUqmudpoXIgfpAz6b2/+95o2zoB2igtMYJlbIQJB+j33LIwWaw8aOsEatEJ1CYzx0NTCSuZ2g6Vb5JO278g==
   dependencies:
     detect-node "^2.0.4"
+    lodash "^4.18.1"
     mime "^2.4.0"
-    qs "^6.7.0"
+    qs "^6.16.1"
 
 cozy-tsconfig@1.2.0:
   version "1.2.0"
   resolved "https://registry.yarnpkg.com/cozy-tsconfig/-/cozy-tsconfig-1.2.0.tgz#17e61f960f139fae4d26cbac2254b9ab632b269e"
   integrity sha512-TRHnY9goF3FzVlUbP7BcHxuN2XAA4AmppT4fHHZmTKaSwYTByVR1Al+riFMDbce94kJZ1wzl9WNLWQuqzGZ6Cw==
 
-cozy-ui-plus@^14.0.1:
-  version "14.0.1"
-  resolved "https://registry.yarnpkg.com/cozy-ui-plus/-/cozy-ui-plus-14.0.1.tgz#48f538336fa8f807851ee6cd4e98bba32786b686"
-  integrity sha512-T01y9kHnbU1kEnmXrjG0ID21x/nSBzIDFIxxukyGnDupc/DfEwvnFilJNPR4kSSsn6PUV4ROy/8K5FsvEdjIKA==
+cozy-ui-plus@^14.1.15:
+  version "14.1.15"
+  resolved "https://registry.yarnpkg.com/cozy-ui-plus/-/cozy-ui-plus-14.1.15.tgz#7492a0f83e686baf83c6c950ba1638fa897827d3"
+  integrity sha512-s1gPl87oDklcix9RVORNczXlmh5LKjeTtmSA0C+gkbq45FFk1JrAcfdsOqutSHHCPX5Uk3oB0Fyz52R+6nyTDQ==
   dependencies:
     classnames "^2.5.1"
     filesize "8.0.7"
@@ -8025,10 +8026,10 @@ cozy-ui-plus@^14.0.1:
     react-international-phone "4.7.0"
     rooks "7.14.1"
 
-cozy-ui@^142.3.0:
-  version "142.3.0"
-  resolved "https://registry.yarnpkg.com/cozy-ui/-/cozy-ui-142.3.0.tgz#80b8c24cbb385e8c9c78ceba167db55d61f72fb9"
-  integrity sha512-MFF++MrsXFawGW2cRXVCs1doIyYWadaAqBEfLbt7eo5Sn/cLFQwXYP7ziG5fPk3IfcVE5DHcNoNsoS4r7++JAQ==
+cozy-ui@^146.7.3:
+  version "146.7.3"
+  resolved "https://registry.yarnpkg.com/cozy-ui/-/cozy-ui-146.7.3.tgz#89b78c7aa5ed015fc4a1b28f0e880b9be76f3664"
+  integrity sha512-vMmEiStYJXF7Mm+0NBxE6QdQHM1aDHcnN59A0gk1IAlmH7/NDzK8oDjdkLoRZgjIedntMGCAEMfZ468z73hZRA==
   dependencies:
     "@babel/runtime" "^7.3.4"
     "@date-io/date-fns" "1"
@@ -8052,7 +8053,9 @@ cozy-ui@^142.3.0:
     react-select "^4.3.0"
     react-virtuoso "^4.13.0"
     remark-gfm "^1.0.0"
+    remark-parse "^9.0.0"
     rooks "8.4.0"
+    unified "^9.0.0"
 
 crc-32@^0.3.0:
   version "0.3.0"
@@ -9283,7 +9286,7 @@ es6-promise-pool@^2.5.0:
   resolved "https://registry.yarnpkg.com/es6-promise-pool/-/es6-promise-pool-2.5.0.tgz#147c612b36b47f105027f9d2bf54a598a99d9ccb"
   integrity sha1-FHxhKza0fxBQJ/nSv1SlmKmdnMs=
 
-es6-promise@^4.0.5, es6-promise@^4.2.8:
+es6-promise@^4.0.5:
   version "4.2.8"
   resolved "https://registry.yarnpkg.com/es6-promise/-/es6-promise-4.2.8.tgz#4eb21594c972bc40553d276e510539143db53e0a"
   integrity sha512-HJDGx5daxeIvxdBxvG2cb9g4tEvwIk3i8+nhX0yGrYmZUzbkdg8QbDevheDB8gd0//uPj4c1EQua8Q+MViT0/w==
@@ -13730,7 +13733,7 @@ lodash@4.17.19:
   resolved "https://registry.yarnpkg.com/lodash/-/lodash-4.17.19.tgz#e48ddedbe30b3321783c5b4301fbd353bc1e4a4b"
   integrity sha512-JNvd8XER9GQX0v2qJgsaN/mzFCNA5BRe/j8JN9d+tWyGLSodKQHKFicdwNYzWwI3wjRnaKPsGj1XkBjx/F96DQ==
 
-lodash@4.18.1, lodash@^4.14.2, lodash@^4.17.10, lodash@^4.17.11, lodash@^4.17.12, lodash@^4.17.13, lodash@^4.17.14, lodash@^4.17.15, lodash@^4.17.19, lodash@^4.17.20, lodash@^4.17.21, lodash@^4.17.3, lodash@^4.17.4, lodash@^4.2.1, lodash@^4.7.0:
+lodash@4.18.1, lodash@^4.14.2, lodash@^4.17.10, lodash@^4.17.11, lodash@^4.17.12, lodash@^4.17.13, lodash@^4.17.14, lodash@^4.17.15, lodash@^4.17.19, lodash@^4.17.20, lodash@^4.17.21, lodash@^4.17.3, lodash@^4.17.4, lodash@^4.18.1, lodash@^4.2.1, lodash@^4.7.0:
   version "4.18.1"
   resolved "https://registry.yarnpkg.com/lodash/-/lodash-4.18.1.tgz#ff2b66c1f6326d59513de2407bf881439812771c"
   integrity sha512-dMInicTPVE8d1e5otfwmmjlxkZoUpiVLwyeTdUsi/Caj/gfzzblBcCE5sRHV/AsjuCmxWrte2TNGSYuCeCq+0Q==
@@ -14448,9 +14451,9 @@ msgpack5@^4.0.2:
     readable-stream "^2.3.6"
     safe-buffer "^5.1.2"
 
-"mui-bottom-sheet@https://github.com/cozy/mui-bottom-sheet.git#v1.0.12":
+"mui-bottom-sheet@git+https://github.com/cozy/mui-bottom-sheet.git#v1.0.12":
   version "1.0.10"
-  resolved "https://github.com/cozy/mui-bottom-sheet.git#5205dae049fdf37f4bc27e5b5dc8c4746c387c90"
+  resolved "git+https://github.com/cozy/mui-bottom-sheet.git#5205dae049fdf37f4bc27e5b5dc8c4746c387c90"
   dependencies:
     "@juggle/resize-observer" "^3.1.3"
     react-spring "9.7.5"
@@ -14573,6 +14576,13 @@ node-fetch@^2.6.1:
   version "2.6.1"
   resolved "https://registry.yarnpkg.com/node-fetch/-/node-fetch-2.6.1.tgz#045bd323631f76ed2e2b55573394416b639a0052"
   integrity sha512-V4aYg89jEoVRxRb2fJdAg8FHvI7cEyYdVAh94HH0UIK8oJxUfkjlDQN9RbMx+bEjP7+ggMiFRprSti032Oipxw==
+
+node-fetch@^2.6.7:
+  version "2.7.0"
+  resolved "https://registry.yarnpkg.com/node-fetch/-/node-fetch-2.7.0.tgz#d0f0fa6e3e2dc1d27efcd8ad99d550bda94d187d"
+  integrity sha512-c4FRfUm/dbcWZ7U+1Wq0AwCyFL+3nt2bEw05wfxSz+DWpWsitgmSgYmy2dQdWyKC1694ELPqMs/YzUSNozLt8A==
+  dependencies:
+    whatwg-url "^5.0.0"
 
 node-forge@^0.10.0:
   version "0.10.0"
@@ -14765,11 +14775,6 @@ oauth-sign@~0.9.0:
   version "0.9.0"
   resolved "https://registry.yarnpkg.com/oauth-sign/-/oauth-sign-0.9.0.tgz#47a7b016baa68b5fa0ecf3dee08a85c679ac6455"
   integrity sha512-fexhUFFPTGV8ybAtSIGbV6gOkSv8UtRbDBnAyLQw4QPKkgNlsH2ByPGtMUqdWkos6YCRmAqViwgZrJc/mRDzZQ==
-
-object-assign@^3.0.0:
-  version "3.0.0"
-  resolved "https://registry.yarnpkg.com/object-assign/-/object-assign-3.0.0.tgz#9bedd5ca0897949bca47e7ff408062d549f587f2"
-  integrity sha1-m+3VygiXlJvKR+f/QIBi1Un1h/I=
 
 object-assign@^4.0.1, object-assign@^4.1.0, object-assign@^4.1.1:
   version "4.1.1"
@@ -15804,7 +15809,7 @@ pouchdb-binary-utils@7.3.1:
   dependencies:
     buffer-from "1.1.2"
 
-pouchdb-browser@^7.2.2:
+pouchdb-browser@^7.3.1:
   version "7.3.1"
   resolved "https://registry.yarnpkg.com/pouchdb-browser/-/pouchdb-browser-7.3.1.tgz#6b2f9f35f42d2c83fc205de5e0403c0aae7046aa"
   integrity sha512-qZ8awkXl/woBHvEVqNHjDtwPDA7A9v4ItHtX1y1eVpKel4mlYqnIJ8K6pRcFUZmVaHinJW8K3uS32eHC1q0yOA==
@@ -15842,7 +15847,7 @@ pouchdb-fetch@7.3.1:
     fetch-cookie "0.11.0"
     node-fetch "2.6.7"
 
-pouchdb-find@^7.2.2:
+pouchdb-find@^7.3.1:
   version "7.3.1"
   resolved "https://registry.yarnpkg.com/pouchdb-find/-/pouchdb-find-7.3.1.tgz#07a633d5ee2bd731dae9f991281cd25212088d29"
   integrity sha512-AeqUfAVY1c7IFaY36BRT0vIz9r4VTKq/YOWTmiqndOZUQ/pDGxyO2fNFal6NN3PyYww0JijlD377cPvhnrhJVA==
@@ -16271,10 +16276,10 @@ qs@6.7.0:
   resolved "https://registry.yarnpkg.com/qs/-/qs-6.7.0.tgz#41dc1a015e3d581f1621776be31afb2876a9b1bc"
   integrity sha512-VCdBRNFTX1fyE7Nb6FYoURo/SPe62QCaAyzJvUjwRaIsc+NePBEniHlvxFmmX56+HZphIGtV0XeCirBtpDrTyQ==
 
-qs@^6.7.0:
-  version "6.17.1"
-  resolved "https://registry.yarnpkg.com/qs/-/qs-6.17.1.tgz#43ac71d29ca0e9d0eed16a218e35b6cde5628e81"
-  integrity sha512-jd3COkaKVgGUW+ZHyEHCG9bH7RoaaiWuMgzsIBjUMVjLAaWGWpoUAVwljVvBHxRu/2qEHnadLGZrkutYUBPQJA==
+qs@^6.16.1:
+  version "6.17.2"
+  resolved "https://registry.yarnpkg.com/qs/-/qs-6.17.2.tgz#f244a87940535edcae6881abb023aa196d1faa2f"
+  integrity sha512-bvpC1/FAyCs9N4zOou5SfKHfyzEnDadNuspMmBKFU7enxU6Mx2DMtDhXavBs2G3SC1SpyDhJkOk5InIIMMEksw==
   dependencies:
     es-define-property "^1.0.1"
     side-channel "^1.1.1"
@@ -16388,17 +16393,6 @@ react-addons-text-content@^0.0.4:
   version "0.0.4"
   resolved "https://registry.yarnpkg.com/react-addons-text-content/-/react-addons-text-content-0.0.4.tgz#d2e259fdc951d1d8906c08902002108dce8792e5"
   integrity sha1-0uJZ/clR0diQbAiQIAIQjc6HkuU=
-
-react-autosuggest@^10.1.0:
-  version "10.1.0"
-  resolved "https://registry.yarnpkg.com/react-autosuggest/-/react-autosuggest-10.1.0.tgz#4d25b8acc78bb518eb70189bb96bcd777dc71ffb"
-  integrity sha512-/azBHmc6z/31s/lBf6irxPf/7eejQdR0IqnZUzjdSibtlS8+Rw/R79pgDAo6Ft5QqCUTyEQ+f0FhL+1olDQ8OA==
-  dependencies:
-    es6-promise "^4.2.8"
-    prop-types "^15.7.2"
-    react-themeable "^1.1.0"
-    section-iterator "^2.0.0"
-    shallow-equal "^1.2.1"
 
 react-beautiful-dnd@^12.1.1:
   version "12.2.0"
@@ -16727,13 +16721,6 @@ react-test-renderer@16.14.0:
     prop-types "^15.6.2"
     react-is "^16.8.6"
     scheduler "^0.19.1"
-
-react-themeable@^1.1.0:
-  version "1.1.0"
-  resolved "https://registry.yarnpkg.com/react-themeable/-/react-themeable-1.1.0.tgz#7d4466dd9b2b5fa75058727825e9f152ba379a0e"
-  integrity sha1-fURm3ZsrX6dQWHJ4JenxUro3mg4=
-  dependencies:
-    object-assign "^3.0.0"
 
 react-tooltip@^3.11.1:
   version "3.11.6"
@@ -17534,11 +17521,6 @@ scrollparent@^2.0.1:
   resolved "https://registry.yarnpkg.com/scrollparent/-/scrollparent-2.0.1.tgz#715d5b9cc57760fb22bdccc3befb5bfe06b1a317"
   integrity sha1-cV1bnMV3YPsivczDvvtb/gaxoxc=
 
-section-iterator@^2.0.0:
-  version "2.0.0"
-  resolved "https://registry.yarnpkg.com/section-iterator/-/section-iterator-2.0.0.tgz#bf444d7afeeb94ad43c39ad2fb26151627ccba2a"
-  integrity sha1-v0RNev7rlK1Dw5rS+yYVFifMuio=
-
 select-hose@^2.0.0:
   version "2.0.0"
   resolved "https://registry.yarnpkg.com/select-hose/-/select-hose-2.0.0.tgz#625d8658f865af43ec962bfc376a37359a4994ca"
@@ -17714,7 +17696,7 @@ sha.js@^2.4.0, sha.js@^2.4.8:
     inherits "^2.0.1"
     safe-buffer "^5.0.1"
 
-shallow-equal@^1.0.0, shallow-equal@^1.2.1:
+shallow-equal@^1.0.0:
   version "1.2.1"
   resolved "https://registry.yarnpkg.com/shallow-equal/-/shallow-equal-1.2.1.tgz#4c16abfa56043aa20d050324efa68940b0da79da"
   integrity sha512-S4vJDjHHMBaiZuT9NPb616CSmLf618jawtv3sufLl6ivK8WocjAo58cXwbRV1cgqxH0Qbv+iUt6m05eqEa2IRA==
