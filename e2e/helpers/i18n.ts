@@ -1,15 +1,19 @@
 import get from 'lodash/get'
 
 import sharing from 'cozy-sharing/locales/en.json'
+import dialogs from 'cozy-ui/transpiled/react/CozyDialogs/locales'
 
 import notes from '../../src/locales/en.json'
 
-/** Use the English dictionaries loaded by the app and its sharing dialog. */
+const libraries: Record<string, object> = {
+  'cozy-sharing': sharing,
+  'cozy-ui': dialogs.en,
+}
+
+/** Use the English dictionaries loaded by the app, cozy-sharing and cozy-ui dialogs. */
 export const t = (key: string): string => {
-  const prefix = 'cozy-sharing:'
-  const value = key.startsWith(prefix)
-    ? get(sharing, key.slice(prefix.length))
-    : get(notes, key)
+  const [library, path] = key.includes(':') ? key.split(':') : ['', key]
+  const value = get(library ? libraries[library] : notes, path)
   if (typeof value !== 'string') throw new Error(`Missing translation: ${key}`)
   return value
 }
