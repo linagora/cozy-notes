@@ -21,7 +21,18 @@ const ListView = () => {
     useSharedDriveNotes()
   return (
     <Query query={() => Q('io.cozy.notes')}>
-      {({ data: ownNotes, fetchStatus }) => {
+      {({
+        data: ownNotes,
+        fetchStatus: queryFetchStatus,
+        lastFetch,
+        hasMore,
+        fetchMore
+      }) => {
+        // Loading the next page must not replace the notes already listed
+        const fetchStatus =
+          queryFetchStatus === 'loading' && lastFetch
+            ? 'loaded'
+            : queryFetchStatus
         const notes = mergeNotes(ownNotes, sharedNotes)
         // The shared notes may arrive after the (empty) list of own notes
         const listFetchStatus =
@@ -43,7 +54,12 @@ const ListView = () => {
                 </div>
               </WithBreakpoints>
 
-              <List notes={notes} fetchStatus={listFetchStatus} />
+              <List
+                notes={notes}
+                fetchStatus={listFetchStatus}
+                hasMore={hasMore}
+                fetchMore={fetchMore}
+              />
             </Stack>
 
             {shouldDisplayAddButton(fetchStatus, notes) && (

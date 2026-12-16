@@ -31,7 +31,8 @@
       "location": "Posizione",
       "sharings": "Condivisioni",
       "shared_location": "Condivisioni",
-      "at": "%{date} alle %{time}"
+      "at": "%{date} alle %{time}",
+      "load_more": "Carica altro"
     },
     "Empty": {
       "welcome": "Benvenuto in Twake Notes",

@@ -5,6 +5,7 @@ import React from 'react'
 import { translate } from 'twake-i18n'
 import { Breakpoints } from 'types/enums'
 
+import LoadMore from 'cozy-ui/transpiled/react/LoadMore'
 import Spinner from 'cozy-ui/transpiled/react/Spinner'
 import {
   Table,
@@ -33,7 +34,15 @@ const LoadingTableRow = () => (
   </TableRow>
 )
 
-const List = ({ t, notes, fetchStatus }) => (
+const LoadMoreTableRow = ({ t, fetchMore }) => (
+  <TableRow className={styles.tableSpecialRow}>
+    <TableCell className={`${styles.tableCellEmpty} u-ta-center`}>
+      <LoadMore label={t('Notes.List.load_more')} fetchMore={fetchMore} />
+    </TableCell>
+  </TableRow>
+)
+
+const List = ({ t, notes, fetchStatus, hasMore, fetchMore }) => (
   <Table className={`${styles.table} ${notes.length === 0 && styles.notable}`}>
     {notes.length > 0 && (
       <TableHead>
@@ -69,6 +78,7 @@ const List = ({ t, notes, fetchStatus }) => (
       ) : (
         notes.map(note => <NoteRow note={note} key={note._id} />)
       )}
+      {hasMore && <LoadMoreTableRow t={t} fetchMore={fetchMore} />}
     </TableBody>
   </Table>
 )
