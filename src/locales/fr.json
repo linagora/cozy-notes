@@ -31,7 +31,8 @@
       "location": "Emplacement",
       "sharings": "Partage",
       "shared_location": "Partages",
-      "at": "%{date} à %{time}"
+      "at": "%{date} à %{time}",
+      "load_more": "Plus de notes"
     },
     "Empty": {
       "welcome": "Bienvenue sur Twake Notes",

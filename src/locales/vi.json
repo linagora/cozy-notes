@@ -31,7 +31,8 @@
       "location": "Vị trí",
       "sharings": "Chia sẻ",
       "shared_location": "Chia sẻ",
-      "at": "%{date} lúc %{time}"
+      "at": "%{date} lúc %{time}",
+      "load_more": "Tải thêm"
     },
     "Empty": {
       "welcome": "Chào mừng đến với Twake Notes",

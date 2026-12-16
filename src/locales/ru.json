@@ -31,7 +31,8 @@
       "location": "Расположение",
       "sharings": "Доступы",
       "shared_location": "Общие",
-      "at": "%{date} в %{time}"
+      "at": "%{date} в %{time}",
+      "load_more": "Загрузить ещё"
     },
     "Empty": {
       "welcome": "Добро пожаловать в Twake Notes",

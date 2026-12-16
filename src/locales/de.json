@@ -31,7 +31,8 @@
       "location": "Speicherort",
       "sharings": "Freigaben",
       "shared_location": "Freigaben",
-      "at": "%{date} um %{time}"
+      "at": "%{date} um %{time}",
+      "load_more": "Mehr laden"
     },
     "Empty": {
       "welcome": "Willkommen bei Twake Notes",
